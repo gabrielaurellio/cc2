@@ -59,10 +59,10 @@ body.is-pitch #before-pitch,body.is-pitch footer{display:none}
   </div>
 </div>
 
-<!-- Botao do pitch: o VTurb mostra tudo que tem a classe esconder. Colocar o link de checkout no href -->
+<!-- Botao do pitch: o VTurb mostra tudo que tem a classe esconder -->
 <div class="esconder" id="cta">
   <section class="vsl-cta">
-    <a class="vsl-cta__button buylink" href="#" title="3 + 3 Bottles"><span>CLAIM MY BOTTLES NOW</span></a>
+    <a class="vsl-cta__button buylink" href="https://order.wealthpay.io/ms12lacy18e1?hid=b2lkPW9mZl8zNTIyNjA0JmFpZD1hZmZfODUwMDQzMiZ1aWQ9YmxfNjQyMTY0MQ%3D%3D&amp;affid=aff_8500432" title="3 + 3 Bottles"><span>CLAIM MY BOTTLES NOW</span></a>
   </section>
 </div>
 
@@ -91,5 +91,43 @@ body.is-pitch #before-pitch,body.is-pitch footer{display:none}
   })();
 })();
 </script>
+<script>
+(function () {
+  /* O afiliado (hid e affid) fica fixo no link. Da URL so passam os dados de clique
+     abaixo. aff, affId, affid e hid nunca passam: o checkout le "aff" antes de
+     "affid", e um link de terceiro trocaria a comissao. */
+  var ALLOW = /^(utm_[a-z_]+|gclid|gbraid|wbraid|fbclid|ttclid|msclkid|click_id|campaign|sub[1-3]|subid[1-5]?)$/;
+  var KEY = "kv_click";
+
+  function pick(query) {
+    var out = new URLSearchParams();
+    new URLSearchParams(query).forEach(function (v, k) {
+      if (ALLOW.test(k) && v && !out.has(k)) out.set(k, v.slice(0, 256));
+    });
+    return out.toString();
+  }
+
+  function stored() {
+    try {
+      var m = document.cookie.match(/(?:^|; )kv_click=([^;]*)/);
+      return m ? decodeURIComponent(m[1]) : localStorage.getItem(KEY) || "";
+    } catch (e) { return ""; }
+  }
+
+  /* Clique novo substitui o guardado; visita sem parametros usa o guardado. */
+  var params = pick(location.search) || pick(stored());
+  if (!params) return;
+
+  /* 400 dias e o maximo que o Chrome aceita. */
+  document.cookie = KEY + "=" + encodeURIComponent(params) +
+    "; max-age=34560000; path=/; domain=.healthhub.site; SameSite=Lax; Secure";
+  try { localStorage.setItem(KEY, params); } catch (e) {}
+
+  document.querySelectorAll("a.buylink").forEach(function (a) {
+    a.href = a.getAttribute("href") + "&" + params;
+  });
+})();
+</script>
+
 </body>
 </html>
