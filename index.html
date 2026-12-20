@@ -59,7 +59,7 @@ body.is-pitch #before-pitch,body.is-pitch footer{display:none}
   </div>
 </div>
 
-<!-- Botao do pitch. Colocar o link de checkout no href -->
+<!-- Botao do pitch: o VTurb mostra tudo que tem a classe esconder. Colocar o link de checkout no href -->
 <div class="esconder" id="cta">
   <section class="vsl-cta">
     <a class="vsl-cta__button buylink" href="#" title="3 + 3 Bottles"><span>CLAIM MY BOTTLES NOW</span></a>
@@ -73,13 +73,9 @@ body.is-pitch #before-pitch,body.is-pitch footer{display:none}
 
 <script>
 (function () {
-  var PITCH_SECONDS = 3197; /* 53:17 */
-  var player = document.querySelector("vturb-smartplayer");
+  /* A hora do botao vem do VTurb (botao de acao "Mostrar conteudo oculto",
+     classe "esconder"). Aqui so escondemos o resto quando ele aparecer. */
   var cta = document.getElementById("cta");
-
-  player.addEventListener("player:ready", function () {
-    player.displayHiddenElements(PITCH_SECONDS, [".esconder"], { persist: true });
-  });
 
   var watch = setInterval(function () {
     if (window.getComputedStyle(cta).display === "none") return;
