@@ -34,6 +34,11 @@ footer{max-width:720px;margin:0 auto;padding:24px 16px;font-size:12px;line-heigh
 @keyframes vslPulse{0%,100%{transform:scale(1);box-shadow:0 10px 22px rgba(21,156,72,.3)}50%{transform:scale(1.035);box-shadow:0 18px 38px rgba(53,212,111,.55)}}
 @keyframes vslSheen{0%{transform:translateX(0) skewX(-18deg)}55%,100%{transform:translateX(440%) skewX(-18deg)}}
 body.is-pitch #before-pitch,body.is-pitch footer{display:none}
+/* Modo foco: depois de 10s de video ficam so o video e o contador */
+body,#counterWrapper{transition:background-color .6s,color .6s}
+body.is-focus{background:#000;color:#fff}
+body.is-focus #importantMessage,body.is-focus footer{display:none}
+body.is-focus .live-icon{filter:invert(1)}
 </style>
 </head>
 <body>
@@ -81,6 +86,13 @@ body.is-pitch #before-pitch,body.is-pitch footer{display:none}
     if (window.getComputedStyle(cta).display === "none") return;
     clearInterval(watch);
     document.body.classList.add("is-pitch");
+  }, 500);
+
+  var player = document.querySelector("vturb-smartplayer");
+  var focusWatch = setInterval(function () {
+    if (!(player.currentTime >= 10)) return;
+    clearInterval(focusWatch);
+    document.body.classList.add("is-focus");
   }, 500);
 
   var views = document.getElementById("viewsCount");
